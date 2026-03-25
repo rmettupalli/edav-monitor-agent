@@ -1,0 +1,188 @@
+@import url('@angular/material/prebuilt-themes/azure-blue.css');
+
+@font-face {
+  font-family: 'Source Sans Pro Web';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://edav.cdc.gov/media/sourcesanspro-regular-webfont-TJXUUIWO.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Sans Pro Web';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://edav.cdc.gov/media/sourcesanspro-bold-webfont-SCSOYK7L.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Merriweather Web';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://edav.cdc.gov/media/Latin-Merriweather-Bold-34AYD4JS.woff2') format('woff2');
+}
+
+:root {
+  --bg: #f0f0f0;
+  --bg-alt: #ffffff;
+  --surface: #ffffff;
+  --surface-strong: #f7f9fa;
+  --line: #dfe1e2;
+  --text: #1b1b1b;
+  --muted: #4e5155;
+  --primary: #0a3c52;
+  --primary-dark: #062a3a;
+  --primary-light: #1a5f78;
+  --secondary: #d83933;
+  --secondary-dark: #b50909;
+  --accent-cool: #0090b0;
+  --accent-cool-dark: #007591;
+  --accent-gold: #efd018;
+  --accent-sky: #71bddb;
+  --success: #2e8540;
+  --warning: #644c26;
+  --info: #005ea2;
+  --radius-xl: 0;
+  --radius-lg: 0;
+  --radius-md: 0;
+  --shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Source Sans Pro Web', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.page-shell {
+  display: grid;
+  gap: 20px;
+}
+
+.page-header {
+  display: grid;
+  gap: 8px;
+}
+
+.page-header h1,
+.page-header h2,
+.page-header h3,
+.page-header p {
+  margin: 0;
+}
+
+.page-header h1 {
+  font-size: clamp(1.7rem, 2.4vw, 2.6rem);
+  font-family: 'Merriweather Web', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  max-width: 78ch;
+  color: var(--muted);
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fade-in {
+  animation: fade-in 220ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mat-mdc-unelevated-button.mat-primary {
+  --mdc-filled-button-container-color: var(--primary);
+  --mdc-filled-button-label-text-color: #fff;
+}
+
+.mat-mdc-outlined-button {
+  --mdc-outlined-button-outline-color: var(--primary);
+  --mdc-outlined-button-label-text-color: var(--primary);
+}
+
+.mat-mdc-card {
+  border-radius: 0 !important;
+}
+
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-header-row {
+  background: #f7f9fa;
+}

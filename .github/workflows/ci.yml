@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Validate backend
+        shell: pwsh
+        run: |
+          if (Test-Path 'api/pyproject.toml') {
+            pip install -e ./api
+            if (Test-Path 'api/tests') {
+              pytest api/tests
+            }
+          }
+
+      - name: Validate frontend
+        shell: pwsh
+        run: |
+          if (Test-Path 'web/package.json') {
+            Set-Location web
+            if (Test-Path 'package-lock.json') {
+              npm ci --no-audit --no-fund
+            } else {
+              npm install --no-audit --no-fund
+            }
+            if (Get-Command npm -ErrorAction SilentlyContinue) {
+              npm run build
+            }
+          }
+
+      - name: Build container image
+        shell: pwsh
+        run: docker build -t edav-monitor-agent:ci .
