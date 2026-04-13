@@ -1,4 +1,4 @@
-# EDAV Monitor Agent Work Split
+# EDAV Resource Monitor Work Split
 
 Use 5 parallel agents. Each agent owns a distinct slice and should not edit outside its scope.
 

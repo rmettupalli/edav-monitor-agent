@@ -1,12 +1,14 @@
-# EDAV Monitor Agent Deployment Instructions
+# EDAV Resource Monitor Deployment Instructions
 
 ## Purpose
-This guide describes how to deploy EDAV Monitor using the shared container image pattern defined for this repository:
+This guide describes how to deploy EDAV Resource Monitor using the shared container image pattern defined for this repository:
 - one long-running API workload
 - one scheduled daily scan workload
 - both workloads use the same image with different startup commands
 
 This repository does not provision Azure resources. Platform resources must be created outside this repo.
+
+This deployment model supports the initiative described in `docs/plan/initiative-proposal.md` and the runtime design in `docs/plan/architecture.md`.
 
 ## Deployment Model
 - Image source: repository root `Dockerfile`
@@ -50,7 +52,7 @@ Cosmos requirements:
 Use root `.env.example` as the starting point and provide the same values to both API and daily job workloads (unless noted).
 
 Core runtime variables:
-- `APP_NAME` (example: `EDAV Monitor API`)
+- `APP_NAME` (example: `EDAV Resource Monitor API`)
 - `ENVIRONMENT` (production for deployed environments)
 - `LOG_LEVEL` (`INFO` or `DEBUG` as needed)
 - `API_PREFIX` (default `/api/v1`)
@@ -67,6 +69,14 @@ Monitoring behavior:
 - `JOB_LOOKBACK_HOURS`
 - `PRIVATE_ENDPOINT_GRACE_HOURS`
 - `UNATTACHED_DISK_GRACE_HOURS`
+
+Current broad v1 signals:
+- disconnected private endpoints
+- unattached managed disks
+- public network enabled resources
+- deallocated virtual machines
+- orphaned network security groups
+- critical alerts and Azure health signals
 
 Cosmos settings:
 - `COSMOS_ACCOUNT_URI` (required for Cosmos mode)
@@ -89,20 +99,20 @@ Notes:
 From repository root on Windows PowerShell:
 
 ```powershell
-./scripts/build-image.ps1 -Tag edav-monitor-agent:local
+./scripts/build-image.ps1 -Tag edav-resource-monitor:local
 ```
 
 Or build directly with Docker:
 
 ```powershell
-docker build -t edav-monitor-agent:local -f Dockerfile .
+docker build -t edav-resource-monitor:local -f Dockerfile .
 ```
 
 ## Validate Image Locally
 Run the smoke script (starts container, checks `/health`, checks `/openapi.json`):
 
 ```powershell
-./scripts/smoke-local.ps1 -Image edav-monitor-agent:local -Port 8000
+./scripts/smoke-local.ps1 -Image edav-resource-monitor:local -Port 8000
 ```
 
 Expected result: `Smoke test passed.`
@@ -176,7 +186,7 @@ Invoke-RestMethod http://localhost:8000/api/v1/runs
 Re-run the container smoke test to ensure local code behavior matches the built image:
 
 ```powershell
-./scripts/smoke-local.ps1 -Image edav-monitor-agent:local -Port 8000
+./scripts/smoke-local.ps1 -Image edav-resource-monitor:local -Port 8000
 ```
 
 ## Tag and Push Image
@@ -184,10 +194,10 @@ Example commands (replace placeholders):
 
 ```powershell
 $Registry = "<registry>.azurecr.io"
-$Image = "edav-monitor-agent"
+$Image = "edav-resource-monitor"
 $Tag = "v2026.03.23.1"
 
-docker tag edav-monitor-agent:local "$Registry/$Image:$Tag"
+docker tag edav-resource-monitor:local "$Registry/$Image:$Tag"
 docker push "$Registry/$Image:$Tag"
 ```
 
@@ -231,6 +241,7 @@ python -m app.jobs.daily_scan
 3. Trigger a manual run through the API and confirm run creation.
 4. Confirm daily job writes run and findings data to Cosmos.
 5. Verify dashboard reads latest run and findings.
+6. Verify the deployed experience reflects the broad multi-signal EDAV Resource Monitor scope rather than a private-endpoint-only view.
 
 Example manual run trigger:
 
@@ -294,3 +305,17 @@ If a deployment causes regressions:
   - verify managed identity has `Reader` and `Monitoring Reader` on monitored subscriptions
 - Auth failures:
   - confirm `AUTH_ENABLED=true`, issuer/audience values, and token app roles
+
+## Broad v1 Monitoring Scope
+The deployed application should be treated as a broad resource-monitoring service, not a single-check pilot. The expected v1 signal families are:
+- private endpoint connection issues
+- unattached managed disks
+- public network enabled resources
+- deallocated virtual machines
+- orphaned network security groups
+- critical alerts plus service and resource health signals
+
+## Related Documents
+- `docs/plan/initiative-proposal.md`
+- `docs/plan/architecture.md`
+- `docs/plan/runbook.md`

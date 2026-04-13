@@ -34,6 +34,7 @@ async def upsert_suppression(
         subscription_id=payload.subscription_id,
         resource_group_name=payload.resource_group_name,
         resource_id=payload.resource_id,
+        resource_type=payload.resource_type,
         created_by=payload.created_by,
         expires_at=payload.expires_at,
     )

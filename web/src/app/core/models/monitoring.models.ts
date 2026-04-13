@@ -78,6 +78,7 @@ export interface SuppressionRule {
   subscriptionId?: string | null;
   resourceGroupName?: string | null;
   resourceId?: string | null;
+  resourceType?: string | null;
   checkCode: string;
   reason: string;
   expiresAt?: string | null;

@@ -2,10 +2,6 @@ import { Routes } from '@angular/router';
 
 export const monitoringRoutes: Routes = [
   {
-    path: 'summary',
-    loadComponent: () => import('@app/features/monitoring/pages/summary.page').then((m) => m.SummaryPageComponent),
-  },
-  {
     path: 'dashboard',
     loadComponent: () => import('@app/features/monitoring/pages/dashboard.page').then((m) => m.DashboardPageComponent),
   },
@@ -28,5 +24,9 @@ export const monitoringRoutes: Routes = [
   {
     path: 'settings/suppressions',
     loadComponent: () => import('@app/features/monitoring/settings/suppressions.page').then((m) => m.SuppressionsPageComponent),
+  },
+  {
+    path: 'summary',
+    loadComponent: () => import('@app/features/monitoring/pages/summary.page').then((m) => m.SummaryPageComponent),
   },
 ];

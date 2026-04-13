@@ -82,6 +82,7 @@ class SuppressionUpsertRequest(BaseSchema):
     subscription_id: str | None = None
     resource_group_name: str | None = None
     resource_id: str | None = None
+    resource_type: str | None = None
     created_by: str
     expires_at: datetime | None = None
 

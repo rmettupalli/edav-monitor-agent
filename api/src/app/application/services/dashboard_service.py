@@ -89,6 +89,13 @@ class DashboardService:
         return list(points.values())
 
     async def build_inventory_summary(self, tenant_id: str) -> InventorySummary:
+        snapshot = await self._repository.get_inventory_snapshot(tenant_id)
+        if snapshot is not None:
+            return snapshot.summary
+
+        return await self._build_inventory_summary_live(tenant_id)
+
+    async def _build_inventory_summary_live(self, tenant_id: str) -> InventorySummary:
         subscriptions = [item for item in await self._repository.list_subscriptions(tenant_id) if item.enabled]
         resource_groups = [item for item in await self._repository.list_resource_groups(tenant_id) if item.enabled]
         if not subscriptions:

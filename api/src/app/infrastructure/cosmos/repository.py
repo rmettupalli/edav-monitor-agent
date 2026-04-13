@@ -6,7 +6,7 @@ from typing import Any
 from app.application.contracts import MonitoringRepository
 from app.application.repositories import InMemoryMonitoringRepository
 from app.config.settings import Settings
-from app.domain.models import CheckDefinition, CheckProfile, Finding, FindingEvent, MonitorRun, ResourceGroupScope, SubscriptionScope, SuppressionRule
+from app.domain.models import CheckDefinition, CheckProfile, Finding, FindingEvent, InventorySnapshot, MonitorRun, ResourceGroupScope, SubscriptionScope, SuppressionRule
 
 try:  # pragma: no cover - optional dependency
     from azure.cosmos.aio import CosmosClient
@@ -300,3 +300,18 @@ class CosmosMonitoringRepository(MonitoringRepository):
         await self._delete(self._settings.cosmos_runs_container, f"lock:{tenant_id}", tenant_id)
         if _Undefined is not None:
             await self._delete(self._settings.cosmos_runs_container, f"lock:{tenant_id}", _Undefined())
+
+    async def get_inventory_snapshot(self, tenant_id: str) -> InventorySnapshot | None:
+        items = await self._query(
+            self._settings.cosmos_config_container,
+            "SELECT * FROM c WHERE (c.tenantId = @tenant OR c.tenant_id = @tenant) AND (c.docType = 'inventory_snapshot' OR c.doc_type = 'inventory_snapshot')",
+            [{"name": "@tenant", "value": tenant_id}],
+        )
+        if not items:
+            return None
+        return InventorySnapshot.model_validate(items[0])
+
+    async def upsert_inventory_snapshot(self, snapshot: InventorySnapshot) -> None:
+        if self._client is None:
+            return
+        await self._upsert(self._settings.cosmos_config_container, snapshot.model_dump(mode="json", by_alias=True))

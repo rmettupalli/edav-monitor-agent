@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterable
+from typing import Any
 
 from app.domain.enums import CheckSourceType, FindingStatus, RunStatus, RunTriggerType, Severity
 from app.domain.models import (
@@ -37,6 +38,7 @@ class InMemoryMonitoringRepository:
         self._events: dict[str, list[FindingEvent]] = defaultdict(list)
         self._runs: dict[str, dict[str, MonitorRun]] = defaultdict(dict)
         self._run_locks: dict[str, str] = {}
+        self._inventory_snapshot: dict[str, Any] = {}
         self._seed_defaults()
 
     def _seed_defaults(self) -> None:
@@ -124,6 +126,18 @@ class InMemoryMonitoringRepository:
         for item in check_definitions:
             self._checks[item.tenant_id][item.check_code] = item
         self._profiles[profile.tenant_id][profile.id] = profile
+
+        df_exception = SuppressionRule(
+            id="suppress:df-public-access",
+            tenant_id=self._tenant_id,
+            rule_type="exception",
+            scope_type="tenant",
+            check_code="public_network_enabled_resources",
+            reason="Data Factory requires public network access for Azure IR and managed VNet connectivity.",
+            resource_type="microsoft.datafactory/factories",
+            created_by="EDAV Platform Team",
+        )
+        self._suppressions[df_exception.tenant_id][df_exception.id] = df_exception
 
     async def list_subscriptions(self, tenant_id: str) -> list[SubscriptionScope]:
         return sorted(self._subscriptions[tenant_id].values(), key=lambda item: item.display_name)
@@ -245,6 +259,12 @@ class InMemoryMonitoringRepository:
     async def release_run_lock(self, tenant_id: str, run_id: str) -> None:
         if self._run_locks.get(tenant_id) == run_id:
             self._run_locks.pop(tenant_id, None)
+
+    async def get_inventory_snapshot(self, tenant_id: str):
+        return self._inventory_snapshot.get(tenant_id)
+
+    async def upsert_inventory_snapshot(self, snapshot) -> None:
+        self._inventory_snapshot[snapshot.tenant_id] = snapshot
 
 
 class NoopMonitoringOrchestrator:

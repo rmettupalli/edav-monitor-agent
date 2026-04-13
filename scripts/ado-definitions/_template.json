@@ -1,0 +1,26 @@
+{
+  "_comment": "Template for creating ADO work items. Copy this file, fill in the values, and run: .\\scripts\\ado-create-workitems.ps1 -DefinitionFile <path>",
+
+  "org": "https://devops.cdc.gov/OCIO-Collection",
+  "project": "Enterprise Data Analytics and Visualization (OTH-EDAV)",
+  "area": "Enterprise Data Analytics and Visualization (OTH-EDAV)\\Platform Team\\Integration Team",
+  "iteration": "Enterprise Data Analytics and Visualization (OTH-EDAV)\\FY2026 Platform\\FY2026 Q3",
+
+  "parentId": null,
+
+  "stories": [
+    {
+      "title": "",
+      "storyPoints": null,
+      "description": "As a <role>, I want <goal> so that <benefit>.",
+      "acceptanceCriteria": "<ul><li></li><li></li><li></li></ul>",
+      "tasks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ]
+}

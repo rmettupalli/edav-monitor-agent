@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDAV Resource Monitor - Initiative Proposal</title>
+<style>
+:root{--deep:#12465b;--deep2:#0d3343;--sky:#71bddb;--sky2:#dff2fb;--gold:#efd018;--gold2:#fff5c8;--ink:#182330;--muted:#5e7383;--bg:#edf4f7;--line:#c8d9e2;--panel:#fff;--shadow:0 10px 30px rgba(10,33,46,.12)}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#eef6f9,#e7f0f4);font-family:"Segoe UI",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}.page{max-width:1060px;margin:0 auto;padding:32px 24px 60px}
+.cover{position:relative;overflow:hidden;border-radius:22px;padding:34px 36px 30px;margin-bottom:26px;background:linear-gradient(135deg,var(--deep2),var(--deep) 58%,#1f6c87);box-shadow:0 18px 42px rgba(8,29,41,.22)}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%}.cover:before{top:-70px;right:-60px;width:250px;height:250px;background:rgba(113,189,219,.12)}.cover:after{bottom:-80px;left:70px;width:190px;height:190px;background:rgba(239,208,24,.12)}
+.cover>*{position:relative;z-index:1}.brand{display:flex;align-items:center;gap:16px;margin-bottom:18px}.brand img{width:54px;height:54px;background:#fff;border-radius:14px;padding:9px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.brand-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bde7f5}.brand-s{font-size:12px;color:#cfe3ea}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.badge{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px;border:1px solid transparent}.b1{background:rgba(113,189,219,.12);border-color:rgba(113,189,219,.28);color:#bdefff}.b2{background:rgba(239,208,24,.12);border-color:rgba(239,208,24,.26);color:#ffeb98}.b3{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#d5e3ea}
+h1{margin:0 0 10px;font-size:30px;line-height:1.15;color:#fff}h1 span{color:var(--gold)}.sub{max-width:860px;font-size:13px;line-height:1.75;color:#d7e6ee;margin-bottom:22px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mb{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:12px 14px}.ml{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8db8cb;margin-bottom:5px}.mv{font-size:13px;font-weight:700;color:#fff;line-height:1.4}.ms{font-size:11px;color:#d5e9f1;line-height:1.5}
+.sh{display:flex;align-items:center;gap:10px;margin:0 0 14px}.sn{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}.sb{background:var(--deep)}.ss{background:#2b7893}.sg{background:#ba9900;color:#1b1b1b}.sh h2{margin:0;font-size:16px;font-weight:800}.sh span{font-size:11px;color:#6d8090}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px}.hd{padding:13px 20px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff}.hd-b{background:linear-gradient(90deg,var(--deep2),var(--deep))}.hd-s{background:linear-gradient(90deg,#16546d,#2d87a5)}.hd-g{background:linear-gradient(90deg,#897100,#c6a300)}.bd{padding:20px}
+.lead{background:#f4fbff;border:1.5px solid #bfe0ee;border-radius:12px;padding:14px 16px;font-size:11px;line-height:1.8;color:#214256;margin-bottom:16px}.lead strong{color:var(--deep)}
+.grid2,.grid3,.grid4{display:grid;gap:12px}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+.box{background:#f9fcfe;border:1px solid #d6e7ef;border-radius:12px;padding:12px 14px}.lbl{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5f7f91;margin-bottom:5px}.val{font-size:12px;font-weight:600;line-height:1.55;color:#213140}
+.ask{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #edf3f6}.ask:last-child{border-bottom:none;padding-bottom:0}.anum{width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}.atext{font-size:11px;line-height:1.68;color:#2c4050}.atext strong{color:#1a617d}
+.step{position:relative;border-radius:14px;padding:16px 14px 14px;background:linear-gradient(180deg,#f5fdff,#eef8fb);border:1.5px solid #b8dce8}.step.g{background:linear-gradient(180deg,#fffbea,#fff6cc);border-color:#ead77a}.n{position:absolute;top:-11px;left:14px;width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}.st{font-size:12px;font-weight:800;color:#13394a;margin:10px 0 6px}.sc{font-size:10px;line-height:1.65;color:#425767}.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.pill{font-size:9px;font-weight:800;padding:3px 8px;border-radius:10px;border:1px solid transparent}.ps{background:#e0f4fb;color:#175978;border-color:#a4d6e8}.pg{background:#fff6cc;color:#5e4b00;border-color:#e6cf67}.pd{background:#d8ebf2;color:#173949;border-color:#90bfce}
+table{width:100%;border-collapse:collapse;font-size:11px}th{background:#f1f7fa;color:#385468;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:9px 12px;border-bottom:2px solid #d8e6ed}td{padding:9px 12px;border-bottom:1px solid #edf3f6;vertical-align:top;line-height:1.55;color:#263845}tr:last-child td{border-bottom:none}.tag{font-size:9px;font-weight:800;padding:3px 8px;border-radius:10px;border:1px solid transparent}.core{background:#dff2fb;color:#165672;border-color:#9ad0e4}.out{background:#eef3f6;color:#526878;border-color:#cad7df}
+.arch{background:linear-gradient(180deg,#102733,#0d212d);border-radius:18px;padding:24px;box-shadow:0 10px 34px rgba(0,0,0,.28)}.at{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:3px}.as{font-size:10px;color:#8bbfd3;margin-bottom:18px}
+.zone{border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.28)}.zone+.zone{margin-top:14px}.zh{padding:12px 18px;display:flex;align-items:center;gap:12px}.zb{padding:18px 20px 20px}.zhb{background:linear-gradient(90deg,#0b3748,#165d76)}.zhg{background:linear-gradient(90deg,#735e00,#b99a00)}.zbb{background:#08131a}.zbg{background:#120f02}.zhn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.25);font-size:12px;font-weight:800;color:#fff}.zh h3{margin:0;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff}.zrt{margin-left:auto;text-align:right}.zrt span{display:block;font-size:10px;line-height:1.35;color:rgba(255,255,255,.72)}
+.tile{border-radius:12px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}.td{background:#0b1a22;border:1.5px solid #214756}.tsky{background:#071822;border:1.5px solid #2d6e88}.tgold{background:#161302;border:1.5px solid #856f08}.ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center}.id{background:#143d4f}.is{background:#1e6881}.ig{background:#8c7300}.tn{font-size:11px;font-weight:800;color:#ebf6fb;line-height:1.3}.tx{font-size:9.5px;line-height:1.55;color:#9dc2d2}.tps{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.tp{font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px;border:1px solid transparent}.tpsky{background:#0f2c39;color:#8dd9f5;border-color:#285f75}.tpg{background:#241d04;color:#f1d85c;border-color:#75620a}.tpd{background:#102633;color:#a6d2e4;border-color:#29556a}
+.conn{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0}.pipe{width:3px;height:38px;background:linear-gradient(180deg,var(--sky),transparent 70%)}.pipe.g{background:linear-gradient(180deg,var(--gold),transparent 70%)}.cl{background:#071822;border:1px solid #2a5b70;color:#9bd5ea;border-radius:999px;padding:8px 16px;font-size:10px;font-weight:700;text-align:center}.cl.g{background:#161302;border-color:#7a6709;color:#f2db6d}
+.vcard{background:linear-gradient(180deg,#fbfeff,#f3f9fb);border:1.5px solid #d5e5ec;border-radius:14px;padding:16px}.vt{display:flex;align-items:center;gap:12px;margin-bottom:10px}.vi{width:42px;height:42px;border-radius:12px;background:var(--sky2);display:flex;align-items:center;justify-content:center}.vh{font-size:12px;font-weight:800;color:#163b4b}.vc{font-size:10px;line-height:1.65;color:#455d6b}
+.metric{display:grid;grid-template-columns:150px 1fr 46px;gap:12px;align-items:center;margin-top:10px}.mlb{font-size:10px;font-weight:700;color:#2e4656}.bar{height:10px;border-radius:999px;background:#e4edf2;overflow:hidden}.fill{height:100%;border-radius:999px}.f1{background:linear-gradient(90deg,#2e86a4,#71bddb)}.f2{background:linear-gradient(90deg,#ba9900,#efd018)}.f3{background:linear-gradient(90deg,#12465b,#2b7893)}.mscore{font-size:10px;font-weight:800;color:#3a5567;text-align:right}
+.road{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}.phase{position:relative;background:#f8fcfe;border:1.5px solid #d6e7ef;border-radius:14px;padding:16px 14px 14px}.phase:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:14px 0 0 14px;background:var(--sky)}.phase.g:before{background:var(--gold)}.phase h4{margin:0 0 7px;font-size:11px;font-weight:800;color:#153b4b}.phase p{margin:0;font-size:10px;line-height:1.6;color:#4a6170}
+.note{font-size:10px;line-height:1.7;color:#627989;margin-top:14px}
+@media (max-width:860px){.meta,.grid3,.grid4,.road{grid-template-columns:1fr 1fr}}@media (max-width:620px){.meta,.grid2,.grid3,.grid4,.road{grid-template-columns:1fr}.metric{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="cover">
+  <div class="brand"><img src="../../web/src/assets/brand/edav-mark.svg" alt="EDAV mark"><div><div class="brand-k">EDAV Resource Monitor</div><div class="brand-s">Enterprise Data and Analytics Visualization</div></div></div>
+  <div class="badges"><span class="badge b1">Management Proposal</span><span class="badge b2">Broad V1 Initiative</span><span class="badge b3">Azure Operations</span><span class="badge b3">Cost + Risk + Hygiene</span></div>
+  <h1>EDAV Azure Resource Monitoring<br><span>Initiative Proposal</span></h1>
+  <div class="sub">EDAV Resource Monitor is a proposed daily monitoring service for the EDAV Azure estate. It gives management, Solution architects, EDAV engineers, and resource owners one operational view of cloud cost opportunities, orphaned resources, public exposure, and health-driven remediation priorities.</div>
+  <div class="meta">
+    <div class="mb"><div class="ml">Initiative</div><div class="mv">EDAV Resource Monitor</div></div>
+    <div class="mb"><div class="ml">Primary Goal</div><div class="ms">Reduce waste, improve hygiene, and increase visibility across EDAV Azure resources</div></div>
+    <div class="mb"><div class="ml">Cadence</div><div class="mv">Daily scan</div></div>
+    <div class="mb"><div class="ml">Users</div><div class="ms">Solution architects, EDAV engineers, resource owners</div></div>
+    <div class="mb"><div class="ml">Scope</div><div class="mv">Subscriptions + resource groups</div></div>
+    <div class="mb"><div class="ml">Signals</div><div class="ms">Cost, orphaned resources, exposure, optimization, health</div></div>
+    <div class="mb"><div class="ml">Stack</div><div class="mv">Angular + FastAPI + Cosmos DB</div></div>
+    <div class="mb"><div class="ml">Outcome</div><div class="ms">Prioritized visibility into cost, risk, posture, and remediation activity</div></div>
+  </div>
+</div>
+
+<div class="sh"><div class="sn sb">1</div><h2>Business Need</h2><span>- why this initiative matters</span></div>
+<div class="card"><div class="hd hd-b">Problem Statement</div><div class="bd">
+  <div class="lead">EDAV needs a more consistent way to identify <strong>avoidable Azure cost</strong>, <strong>orphaned resources</strong>, <strong>publicly exposed assets</strong>, and <strong>active operational issues</strong> across the monitored estate. Today, that visibility is fragmented across manual Azure portal checks, ad hoc dashboards, and engineer-driven review.</div>
+  <div class="grid2">
+    <div class="box"><div class="lbl">Current challenge</div><div class="val">Optimization and risk signals are not surfaced through one repeatable operational workflow.</div></div>
+    <div class="box"><div class="lbl">Business impact</div><div class="val">Cost savings and remediation opportunities are discovered late, and ownership handoff is harder to coordinate.</div></div>
+    <div class="box"><div class="lbl">Desired outcome</div><div class="val">A single EDAV-managed monitoring experience that scans daily, prioritizes findings, and preserves evidence for follow-up.</div></div>
+    <div class="box"><div class="lbl">Control model</div><div class="val">Solution architects define scope, EDAV engineers triage daily results, and resource owners remediate.</div></div>
+  </div>
+  <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1d617b;margin:14px 0 6px">What management is being asked to support</div>
+  <div class="ask"><div class="anum">1</div><div class="atext"><strong>Approve the initiative scope:</strong> broad v1 monitoring across cost, orphaned-resource, public-exposure, and operational-health signals.</div></div>
+  <div class="ask"><div class="anum">2</div><div class="atext"><strong>Approve the operating model:</strong> Solution architects define scope, EDAV engineers run the operational workflow, and resource owners act on findings.</div></div>
+  <div class="ask"><div class="anum">3</div><div class="atext"><strong>Approve the delivery model:</strong> one interactive workload, one scheduled workload, and external Azure platform provisioning aligned to current EDAV governance.</div></div>
+</div></div>
+
+<div class="sh"><div class="sn ss">2</div><h2>Proposed Initiative</h2><span>- broad v1 scope and design intent</span></div>
+<div class="card"><div class="hd hd-s">Solution Overview</div><div class="bd">
+  <div class="grid3">
+    <div class="step"><div class="n">1</div><div class="st">Define Monitored Scope</div><div class="sc">Solution architects define which subscriptions, resource groups, and check profiles are in scope for daily monitoring.</div><div class="pills"><span class="pill pd">Scope</span><span class="pill ps">Profiles</span><span class="pill pg">Governance</span></div></div>
+    <div class="step"><div class="n">2</div><div class="st">Run Daily Detection</div><div class="sc">A scheduled scan evaluates Azure resources, collects evidence, and records findings plus immutable run history.</div><div class="pills"><span class="pill ps">Daily cadence</span><span class="pill pd">Evidence</span><span class="pill pg">Audit trail</span></div></div>
+    <div class="step g"><div class="n">3</div><div class="st">Prioritize Action</div><div class="sc">EDAV engineers and resource owners use one dashboard and one score model to focus on the highest-value issues first.</div><div class="pills"><span class="pill pg">Scoring</span><span class="pill ps">Dashboard</span><span class="pill pd">Remediation</span></div></div>
+  </div>
+  <table style="margin-top:16px"><thead><tr><th>Area</th><th>Broad v1</th><th>Approach</th><th>Status</th></tr></thead><tbody>
+    <tr><td>Scan cadence</td><td>Daily scheduled execution with manual rerun support</td><td>Shared application services across API and job paths</td><td><span class="tag core">Core</span></td></tr>
+    <tr><td>Scope management</td><td>Subscriptions, resource groups, check profiles, suppressions</td><td>Configuration-driven operational model</td><td><span class="tag core">Core</span></td></tr>
+    <tr><td>Signal families</td><td>Cost, public exposure, orphaned resources, optimization, health</td><td>Broad v1 multi-signal monitoring</td><td><span class="tag core">Core</span></td></tr>
+    <tr><td>Automated remediation</td><td>Not part of this phase</td><td>Manual remediation remains the control point</td><td><span class="tag out">Out of scope</span></td></tr>
+  </tbody></table>
+</div></div>
+
+<div class="sh"><div class="sn sg">3</div><h2>Architecture And Operating Model</h2><span>- management view of how the initiative works</span></div>
+<div class="arch">
+  <div class="at">EDAV Resource Monitor - Proposal Architecture</div>
+  <div class="as">Scope definition -> daily detection -> prioritized visibility -> remediation follow-up</div>
+  <div class="zone"><div class="zh zhb"><div class="zhn">1</div><h3>Who Uses It</h3><div class="zrt"><span>Three-role operating model</span><span>Clear accountability by function</span></div></div><div class="zb zbb"><div class="grid3">
+    <div class="tile td"><div class="ico id"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.4-2.8 8.4-7 9.7-4.2-1.3-7-5.3-7-9.7V7l7-4z" fill="#9dd7ea"/></svg></div><div class="tn">Solution Architect</div><div class="tx">Defines monitored subscriptions, resource groups, and profile boundaries.</div><div class="tps"><span class="tp tpd">Scope</span><span class="tp tpsky">Governance</span></div></div>
+    <div class="tile tsky"><div class="ico is"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v12H4V5zm2 2v8h12V7H6zm3 11h6v2H9v-2z" fill="#dff7ff"/></svg></div><div class="tn">EDAV Engineer</div><div class="tx">Runs the daily workflow, reviews findings, manages suppressions, and tracks follow-up.</div><div class="tps"><span class="tp tpsky">Operations</span><span class="tp tpd">Triage</span></div></div>
+    <div class="tile td"><div class="ico id"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.8 0 5-2.2 5-5s-2.2-5-5-5-5 2.2-5 5 2.2 5 5 5zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z" fill="#9dd7ea"/></svg></div><div class="tn">Resource Owner</div><div class="tx">Uses evidence and prioritized findings to remediate owned Azure resources.</div><div class="tps"><span class="tp tpd">Remediation</span><span class="tp tpg">Ownership</span></div></div>
+  </div></div></div>
+  <div class="conn"><div class="pipe"></div><div class="cl">Daily monitoring workflow inside the EDAV-managed application runtime</div><div class="pipe"></div></div>
+  <div class="zone"><div class="zh zhb"><div class="zhn">2</div><h3>EDAV Resource Monitor Runtime</h3><div class="zrt"><span>Shared image, two workloads</span><span>Interactive + scheduled execution</span></div></div><div class="zb zbb"><div class="grid4">
+    <div class="tile tsky"><div class="ico is"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7l8-4 8 4-8 4-8-4zm0 4l8 4 8-4" stroke="#dff7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tn">Angular Web App</div><div class="tx">Summary, dashboard, findings, runs, scope, suppressions.</div><div class="tps"><span class="tp tpsky">Visibility</span></div></div>
+    <div class="tile td"><div class="ico id"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7l8-4 8 4-8 4-8-4zm0 4l8 4 8-4m-16 4l8 4 8-4" stroke="#9dd7ea" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tn">FastAPI API</div><div class="tx">REST endpoints for scope, runs, findings, summaries, and controls.</div><div class="tps"><span class="tp tpd">API</span></div></div>
+    <div class="tile tsky"><div class="ico is"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v8l5 3" stroke="#dff7ff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="#dff7ff" stroke-width="2"/></svg></div><div class="tn">Daily Scan Job</div><div class="tx">Reads current scope, executes checks, and writes run plus finding state.</div><div class="tps"><span class="tp tpsky">Daily scan</span></div></div>
+    <div class="tile td"><div class="ico id"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="6.5" ry="3.2" stroke="#9dd7ea" stroke-width="1.8"/><path d="M5.5 6v8c0 1.8 2.9 3.2 6.5 3.2s6.5-1.4 6.5-3.2V6" stroke="#9dd7ea" stroke-width="1.8"/></svg></div><div class="tn">Cosmos DB</div><div class="tx">Config, runs, active findings, and immutable finding events.</div><div class="tps"><span class="tp tpd">System of record</span></div></div>
+  </div></div></div>
+  <div class="conn"><div class="pipe g"></div><div class="cl g">Azure query sources feed daily detection and produce management visibility</div><div class="pipe g"></div></div>
+  <div class="zone"><div class="zh zhg"><div class="zhn">3</div><h3>Azure Sources And Outcome</h3><div class="zrt"><span>Detection inputs + management result</span><span>Cost, risk, hygiene, posture</span></div></div><div class="zb zbg"><div class="grid4">
+    <div class="tile tgold"><div class="ico ig"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#fff5c5" stroke-width="2" stroke-linecap="round"/></svg></div><div class="tn">Resource Graph</div><div class="tx">Broad discovery for monitored Azure scope.</div><div class="tps"><span class="tp tpg">Discovery</span></div></div>
+    <div class="tile tgold"><div class="ico ig"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 18l12-12M8 6h10v10" stroke="#fff5c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tn">ARM Validation</div><div class="tx">Targeted resource confirmation and enrichment.</div><div class="tps"><span class="tp tpg">Validation</span></div></div>
+    <div class="tile tgold"><div class="ico ig"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 4.4-3.1 8.6-8 10-4.9-1.4-8-5.6-8-10V7l8-4z" stroke="#fff5c5" stroke-width="1.8"/></svg></div><div class="tn">Alerts And Health</div><div class="tx">Operational monitoring and incident-aware signals.</div><div class="tps"><span class="tp tpg">Health</span></div></div>
+    <div class="tile tgold"><div class="ico ig"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 17h16M7 13l3-3 3 2 4-5" stroke="#fff5c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tn">Management Visibility</div><div class="tx">Prioritized posture across cost, risk, hygiene, and remediation follow-up.</div><div class="tps"><span class="tp tpg">Outcome</span></div></div>
+  </div></div></div>
+</div>
+
+<div class="sh"><div class="sn sb">4</div><h2>Value, Stack, And Delivery</h2><span>- management value with implementation direction</span></div>
+<div class="card"><div class="hd hd-b">Expected Value And Delivery Approach</div><div class="bd">
+  <div class="grid3">
+    <div class="vcard"><div class="vt"><div class="vi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 18h16M7 14l3-4 3 2 4-6" stroke="#12465b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vh">Cost Control</div></div><div class="vc">Expose idle, unattached, underused, or misconfigured Azure resources earlier so EDAV can act before waste persists.</div></div>
+    <div class="vcard"><div class="vt"><div class="vi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 4.4-3.1 8.6-8 10-4.9-1.4-8-5.6-8-10V7l8-4z" stroke="#12465b" stroke-width="2"/></svg></div><div class="vh">Risk Reduction</div></div><div class="vc">Improve visibility into public exposure and unresolved operational issues across the EDAV Azure estate.</div></div>
+    <div class="vcard"><div class="vt"><div class="vi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 5h14v14H5zM9 9h6M9 13h6" stroke="#12465b" stroke-width="2" stroke-linecap="round"/></svg></div><div class="vh">Governance</div></div><div class="vc">Create a documented, auditable operating model across scope definition, daily triage, and owner remediation.</div></div>
+  </div>
+  <table style="margin-top:16px"><thead><tr><th>Layer</th><th>Technology</th><th>Management rationale</th></tr></thead><tbody>
+    <tr><td>Frontend</td><td>Angular 19</td><td>Modern web interface for dashboard, findings, runs, and scope workflows</td></tr>
+    <tr><td>Backend</td><td>FastAPI on Python</td><td>Lightweight API and orchestration layer for interactive and scheduled execution</td></tr>
+    <tr><td>Persistence</td><td>Azure Cosmos DB</td><td>Operational record for scope, runs, findings, and audit history</td></tr>
+    <tr><td>Azure query sources</td><td>Resource Graph, ARM, Azure Monitor</td><td>Uses native Azure control-plane and monitoring data rather than custom collectors</td></tr>
+    <tr><td>Security</td><td>Entra ID, app roles, managed identity</td><td>Aligns to existing Azure identity and RBAC patterns</td></tr>
+  </tbody></table>
+  <div class="metric"><div class="mlb">Management visibility gain</div><div class="bar"><div class="fill f1" style="width:88%"></div></div><div class="mscore">High</div></div>
+  <div class="metric"><div class="mlb">Cost optimization potential</div><div class="bar"><div class="fill f2" style="width:82%"></div></div><div class="mscore">High</div></div>
+  <div class="metric"><div class="mlb">Operational complexity</div><div class="bar"><div class="fill f3" style="width:56%"></div></div><div class="mscore">Moderate</div></div>
+  <div class="road">
+    <div class="phase"><h4>Phase 1</h4><p>Establish scope management, data model, and runtime contract.</p></div>
+    <div class="phase"><h4>Phase 2</h4><p>Stabilize daily scan orchestration and broad v1 signal coverage.</p></div>
+    <div class="phase g"><h4>Phase 3</h4><p>Deliver dashboard, findings, run history, and suppression workflows.</p></div>
+    <div class="phase"><h4>Phase 4</h4><p>Apply operational scoring and management-oriented prioritization.</p></div>
+    <div class="phase"><h4>Phase 5</h4><p>Expand signal depth and reporting after the operating model is proven.</p></div>
+  </div>
+  <div class="note">Source content aligned to <strong>initiative-proposal.md</strong>, <strong>architecture.md</strong>, <strong>implementation-plan.md</strong>, <strong>user-stories-and-task-backlog.md</strong>, and <strong>score-pack.md</strong>.</div>
+</div></div>
+</div>
+</body>
+</html>

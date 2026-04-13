@@ -5,7 +5,7 @@ from time import perf_counter
 from app.application.contracts import MonitoringRepository
 from app.config.settings import Settings
 from app.domain.enums import FindingStatus, RunStatus, RunTriggerType, Severity
-from app.domain.models import Finding, FindingEvent, MonitorRun, RunCheckResult, RunExecutionResult, RunFindingCounts, RunScopeCounts, utc_now
+from app.domain.models import Finding, FindingEvent, InventorySnapshot, MonitorRun, RunCheckResult, RunExecutionResult, RunFindingCounts, RunScopeCounts, utc_now
 from app.infrastructure.azure.monitor_client import AzureMonitorQueryClient, NullMonitorQueryClient
 from app.infrastructure.azure.resource_graph_client import AzureResourceGraphQueryClient, NullResourceGraphQueryClient
 from app.infrastructure.azure.resource_manager_client import AzureResourceManagerClient, NullResourceManagerClient
@@ -127,6 +127,9 @@ class DefaultMonitoringOrchestrator:
         run.scope_counts.resources_evaluated = len(changed_findings)
         run.notes = "Daily monitoring scan completed."
         await self._repository.upsert_run(run)
+
+        await self._snapshot_inventory(tenant_id=tenant_id, run_id=run_id)
+
         return RunExecutionResult(run=run, findings=changed_findings, events=events, notes=run.notes)
 
     async def _persist_findings(
@@ -204,6 +207,8 @@ class DefaultMonitoringOrchestrator:
         if rule.resource_group_name and rule.resource_group_name != finding.resource_group_name:
             return False
         if rule.resource_id and rule.resource_id != finding.resource_id:
+            return False
+        if rule.resource_type and rule.resource_type.lower() != finding.resource_type.lower():
             return False
         return True
 
@@ -298,3 +303,22 @@ class DefaultMonitoringOrchestrator:
             len([item for item in findings if item.occurrence_count <= 1 and item.status not in {FindingStatus.CLOSED, FindingStatus.OUT_OF_SCOPE}]) - closed_count,
         )
         return counts
+
+    async def _snapshot_inventory(self, *, tenant_id: str, run_id: str) -> None:
+        try:
+            from app.application.services.dashboard_service import DashboardService
+
+            dashboard = DashboardService(
+                repository=self._repository,
+                settings=self._settings,
+                resource_graph_client=self._resource_graph_client,
+            )
+            summary = await dashboard.build_inventory_summary(tenant_id)
+            snapshot = InventorySnapshot(
+                tenant_id=tenant_id,
+                run_id=run_id,
+                summary=summary,
+            )
+            await self._repository.upsert_inventory_snapshot(snapshot)
+        except Exception:
+            pass

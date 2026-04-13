@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36" version="29.6.6">
+  <diagram id="edav-resource-monitor-architecture" name="EDAV Resource Monitor Architecture">
+    <mxGraphModel dx="1678" dy="874" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="operator" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" value="EDAV Platform Admin" vertex="1">
+          <mxGeometry height="60" width="180" x="40" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="Outcome: management visibility&#xa;Cost | Risk | Resource hygiene | Operational posture" vertex="1">
+          <mxGeometry height="70" width="300" x="330" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="hosting" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="380" width="760" x="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Angular UI&#xa;Summary, dashboard, findings, runs, scope, suppressions" vertex="1">
+          <mxGeometry height="90" width="250" x="330" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="FastAPI API&#xa;/api/v1 routes&#xa;Auth, dashboard, runs, findings, scope" vertex="1">
+          <mxGeometry height="100" width="250" x="650" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="job" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Daily scan job&#xa;Run orchestration&#xa;Check execution and persistence" vertex="1">
+          <mxGeometry height="100" width="250" x="650" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cosmos" parent="1" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Cosmos DB&#xa;config&#xa;runs&#xa;active_findings&#xa;finding_events" vertex="1">
+          <mxGeometry height="120" width="180" x="1110" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Managed identity and RBAC&#xa;Reader&#xa;Monitoring Reader&#xa;Cosmos data access" vertex="1">
+          <mxGeometry height="110" width="220" x="1090" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="arg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Azure Resource Graph&#xa;Broad resource discovery" vertex="1">
+          <mxGeometry height="80" width="220" x="1460" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Azure Resource Manager&#xa;Targeted validation and enrichment" vertex="1">
+          <mxGeometry height="80" width="220" x="1470" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="alerts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Azure alerts and health&#xa;Alerts, service health, resource health" vertex="1">
+          <mxGeometry height="80" width="220" x="1470" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="operator" style="endArrow=block;html=1;rounded=0;" target="ui" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="ui" style="endArrow=block;html=1;rounded=0;" target="api" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="api" style="endArrow=block;html=1;rounded=0;" target="cosmos" value="reads and writes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="api" style="endArrow=block;html=1;rounded=0;" target="job" value="manual run and state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="job" style="endArrow=block;html=1;rounded=0;" target="cosmos" value="writes runs and findings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="job" style="endArrow=block;html=1;rounded=0;" target="arg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="job" style="endArrow=block;html=1;rounded=0;" target="arm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="job" style="endArrow=block;html=1;rounded=0;" target="alerts" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="identity" style="endArrow=block;html=1;rounded=0;dashed=1;" target="api" value="auth and data access">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="identity" style="endArrow=block;html=1;rounded=0;dashed=1;" target="job" value="query permissions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="identity" style="endArrow=block;html=1;rounded=0;dashed=1;" target="arg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="identity" style="endArrow=block;html=1;rounded=0;dashed=1;" target="arm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="identity" style="endArrow=block;html=1;rounded=0;dashed=1;" target="alerts" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="identity" style="endArrow=block;html=1;rounded=0;dashed=1;" target="cosmos" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="ui" style="endArrow=block;html=1;rounded=0;dashed=1;" target="mgmt" value="prioritized findings and posture">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

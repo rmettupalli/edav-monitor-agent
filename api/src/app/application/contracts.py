@@ -10,6 +10,7 @@ from app.domain.models import (
     DashboardSummary,
     Finding,
     FindingEvent,
+    InventorySnapshot,
     MonitorRun,
     ResourceGroupScope,
     RunExecutionResult,
@@ -87,6 +88,10 @@ class MonitoringRepository(Protocol):
     async def acquire_run_lock(self, tenant_id: str, run_id: str) -> bool: ...
 
     async def release_run_lock(self, tenant_id: str, run_id: str) -> None: ...
+
+    async def get_inventory_snapshot(self, tenant_id: str) -> InventorySnapshot | None: ...
+
+    async def upsert_inventory_snapshot(self, snapshot: InventorySnapshot) -> None: ...
 
 
 class MonitoringOrchestrator(Protocol):

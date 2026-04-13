@@ -62,7 +62,7 @@ import { SectionCardComponent } from '@app/shared/ui/section-card.component';
         </ng-container>
         <ng-container matColumnDef="scope">
           <th mat-header-cell *matHeaderCellDef>Scope</th>
-          <td mat-cell *matCellDef="let item">{{ item.resourceId || item.resourceGroupName || item.subscriptionId || 'tenant' }}</td>
+          <td mat-cell *matCellDef="let item">{{ item.resourceId || item.resourceType || item.resourceGroupName || item.subscriptionId || 'tenant' }}</td>
         </ng-container>
         <ng-container matColumnDef="reason">
           <th mat-header-cell *matHeaderCellDef>Reason</th>

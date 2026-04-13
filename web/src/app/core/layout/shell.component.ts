@@ -20,19 +20,14 @@ import { environment } from '@env/environment';
     <div class="site-banner"></div>
     <header class="site-header">
       <div class="site-header-inner">
-        <a class="brand" href="https://edav.cdc.gov/" target="_blank" rel="noreferrer">
+        <a class="brand" routerLink="/dashboard">
           <img class="brand-mark" src="assets/brand/edav-mark.svg" alt="EDAV logo" />
           <div>
-            <div class="brand-title">EDAV</div>
-            <div class="brand-subtitle">Enterprise Data and Analytics Visualization</div>
+            <div class="brand-title">EDAV Resource Monitor</div>
           </div>
         </a>
 
         <div class="header-utilities">
-          <div class="toolbar-copy">
-            <div class="toolbar-title">EDAV Resource Monitor</div>
-            <div class="toolbar-subtitle">Azure resource monitoring workspace for read-only visibility into private endpoint connection health</div>
-          </div>
           <div class="header-actions">
             <button mat-stroked-button color="primary" (click)="auth.logout()" *ngIf="authEnabled">
               Sign out
@@ -43,12 +38,12 @@ import { environment } from '@env/environment';
 
       <nav class="site-nav">
         <div class="site-nav-inner">
-          <a routerLink="/summary" routerLinkActive="active">Summary</a>
           <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
           <a routerLink="/findings" routerLinkActive="active">Findings</a>
           <a routerLink="/runs" routerLinkActive="active">Runs</a>
           <a routerLink="/settings/scope" routerLinkActive="active">Scope</a>
           <a routerLink="/settings/suppressions" routerLinkActive="active">Suppressions</a>
+          <a routerLink="/summary" routerLinkActive="active">Summary</a>
         </div>
       </nav>
     </header>
@@ -90,107 +85,77 @@ import { environment } from '@env/environment';
 
       .site-header-inner {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
         gap: 24px;
-        padding: 22px 0 16px;
+        padding: 14px 0;
       }
 
       .brand {
         display: flex;
         align-items: center;
-        gap: 16px;
-        min-width: 280px;
+        gap: 14px;
         text-decoration: none;
       }
 
       .brand-mark {
-        width: 52px;
-        height: 52px;
+        width: 40px;
+        height: 40px;
         flex: 0 0 auto;
       }
 
       .brand-title {
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         font-weight: 700;
         color: var(--primary);
         line-height: 1.1;
         letter-spacing: 0.02em;
       }
 
-      .brand-subtitle {
-        color: var(--muted);
-        font-size: 0.88rem;
-        line-height: 1.25;
-        margin-top: 4px;
-      }
-
       .header-utilities {
-        display: grid;
-        gap: 10px;
-        min-width: 0;
-        flex: 1 1 auto;
-      }
-
-      .toolbar-copy {
-        display: grid;
-        gap: 6px;
-        min-width: 0;
-      }
-
-      .toolbar-title {
-        font-family: 'Merriweather Web', Georgia, serif;
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: var(--primary-dark);
-        line-height: 1.1;
-      }
-
-      .toolbar-subtitle {
-        color: var(--muted);
-        font-size: 0.98rem;
-        line-height: 1.35;
-        max-width: 60ch;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
       }
 
       .header-actions {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
         gap: 12px;
-        flex-wrap: wrap;
       }
 
       .site-nav {
-        border-top: 1px solid var(--line);
-        background: #fff;
+        background: var(--primary);
       }
 
       .site-nav-inner {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: 0;
         flex-wrap: wrap;
       }
 
       .site-nav a {
         display: inline-flex;
         align-items: center;
-        padding: 14px 16px;
-        color: var(--primary);
+        padding: 12px 18px;
+        color: rgba(255, 255, 255, 0.85);
         text-decoration: none;
-        font-weight: 700;
-        border-bottom: 4px solid transparent;
-        transition: background-color 140ms ease, border-color 140ms ease;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-bottom: 3px solid transparent;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
       }
 
       .site-nav a:hover {
-        background: #f7f9fa;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
       }
 
       .site-nav a.active {
-        border-bottom-color: var(--primary);
-        color: var(--primary-dark);
+        border-bottom-color: var(--accent-gold);
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
       }
 
       .shell-main {

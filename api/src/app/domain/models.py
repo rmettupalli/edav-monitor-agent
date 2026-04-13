@@ -93,6 +93,7 @@ class SuppressionRule(BaseDomainModel):
     subscription_id: str | None = None
     resource_group_name: str | None = None
     resource_id: str | None = None
+    resource_type: str | None = None
     created_by: str
     expires_at: datetime | None = None
     created_at: datetime = Field(default_factory=utc_now)
@@ -282,6 +283,15 @@ class InventorySummary(BaseDomainModel):
     error_message: str | None = None
     subscriptions: list[InventorySubscriptionCount] = Field(default_factory=list)
     resource_types: list[InventoryResourceTypeCount] = Field(default_factory=list)
+
+
+class InventorySnapshot(BaseDomainModel):
+    id: str = Field(default_factory=lambda: "inventory_snapshot:latest")
+    doc_type: Literal["inventory_snapshot"] = "inventory_snapshot"
+    tenant_id: str
+    run_id: str | None = None
+    summary: InventorySummary
+    created_at: datetime = Field(default_factory=utc_now)
 
 
 class AuthenticatedUser(BaseDomainModel):

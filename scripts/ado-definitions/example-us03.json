@@ -1,0 +1,23 @@
+{
+  "org": "https://devops.cdc.gov/OCIO-Collection",
+  "project": "Enterprise Data Analytics and Visualization (OTH-EDAV)",
+  "area": "Enterprise Data Analytics and Visualization (OTH-EDAV)\\Platform Team\\Integration Team",
+  "iteration": "Enterprise Data Analytics and Visualization (OTH-EDAV)\\FY2026 Platform\\FY2026 Q3",
+  "parentId": 344940,
+  "stories": [
+    {
+      "title": "Resource Monitor - Frontend Dashboard And UX Development",
+      "storyPoints": 8,
+      "description": "As an EDAV engineer, I want the Angular dashboard, findings views, and run history built so engineers and resource owners can triage and act on monitoring results.",
+      "acceptanceCriteria": "<ul><li>Dashboard shows open findings count, critical findings, monitored scope, and last run timing.</li><li>Findings list supports filtering by severity, check, subscription, and status.</li><li>Finding detail displays evidence, resource metadata, portal link, and event history.</li><li>Run history shows trigger type, status, timing, and per-check counts.</li><li>MSAL integration supports Azure AD login and role-based route guards.</li></ul>",
+      "tasks": [
+        "Scaffold Angular 19 app shell with routes, layout, and Angular Material theming",
+        "Build dashboard page with summary cards, trend chart, and findings-by-check grouping",
+        "Build findings list page with filters, sorting, and drill-down to finding detail with event history",
+        "Build runs list page showing trigger type, status, duration, and per-check results",
+        "Build scope and suppressions management pages for subscription/RG onboarding and exception rules",
+        "Integrate MSAL for Azure AD login, token interception, and role-based route guards"
+      ]
+    }
+  ]
+}

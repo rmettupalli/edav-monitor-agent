@@ -36,7 +36,7 @@ class PublicNetworkEnabledResourcesCheck(MonitoringCheck):
 Resources
 | where subscriptionId in~ ({", ".join("'" + sub_id + "'" for sub_id in subscription_ids)})
 {resource_group_filter}
-| where type !in~ ('microsoft.web/sites', 'microsoft.web/sites/slots', 'microsoft.datafactory/factories')
+| where type !in~ ('microsoft.web/sites', 'microsoft.web/sites/slots')
 | extend publicNetworkAccess = tostring(properties.publicNetworkAccess)
 | extend defaultAction = tostring(properties.networkAcls.defaultAction)
 | extend exposureReason = case(
